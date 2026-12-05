@@ -6,17 +6,19 @@
 <title>國家安全 vs. 商業帝國｜聽證會時事英文 100 句互動學習單</title>
 <style>
 :root{
-  --bg:#0a1020;--bg2:#0e1730;--card:#121c35;--card2:#172447;--line:#25365f;--ink:#e8eef9;--muted:#9aa7c2;
-  --cyan:#4cc9f0;--red:#ff5d6c;--red-bg:rgba(255,93,108,.10);--green:#7bd88f;--green-bg:rgba(123,216,143,.10);
-  --gold:#f3b94d;--gold-bg:rgba(243,185,77,.12);--radius:16px;
+  --bg:#0b1120;--bg2:#0f1729;--card:#131c31;--card2:#18233d;--line:#263553;--ink:#eaf0f8;--muted:#9eabc4;
+  --cyan:#5cc4ea;--red:#ff6b78;--red-bg:rgba(255,107,120,.10);--green:#6fd492;--green-bg:rgba(111,212,146,.10);
+  --gold:#f2bd5c;--gold-bg:rgba(242,189,92,.12);--radius:16px;
+  --g1:#5cc4ea;--g2:#f2bd5c;--g3:#6fd492;
   --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --glow:#1a2a55;--hdr:#0d1630;--navbg:rgba(10,16,32,.92);--pod1:#13224a;--pod2:#0f1a38;--zh:#c4cde0;--note:#ffc2c8;--on:#06121f;--shadow:rgba(0,0,0,.35);color-scheme:dark;
   --serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html[data-theme=light]{--bg:#f3f6fb;--bg2:#e9eef7;--card:#ffffff;--card2:#eef3fb;--line:#d3dcec;--ink:#18202f;--muted:#566179;
-  --cyan:#0a76a3;--red:#c9364a;--red-bg:rgba(201,54,74,.08);--green:#23804a;--green-bg:rgba(35,128,74,.08);--gold:#9a6400;--gold-bg:rgba(176,116,0,.10);
+html[data-theme=light]{--bg:#f5f6f9;--bg2:#eceff5;--card:#ffffff;--card2:#f3f5fa;--line:#d9dfea;--ink:#161d2b;--muted:#5a6479;
+  --cyan:#0b6f99;--red:#c03447;--red-bg:rgba(192,52,71,.07);--green:#1f7a45;--green-bg:rgba(31,122,69,.07);--gold:#8f5d00;--gold-bg:rgba(176,116,0,.09);
+  --g1:#0b6f99;--g2:#8f5d00;--g3:#1f7a45;
   --glow:#dbe6fb;--hdr:#ffffff;--navbg:rgba(255,255,255,.92);--pod1:#ffffff;--pod2:#edf3fc;--zh:#465168;--note:#8c2232;--on:#ffffff;--shadow:rgba(30,50,90,.12);color-scheme:light}
 body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--glow) 0%,transparent 60%),var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;font-size:16px}
 a{color:var(--cyan)}
@@ -43,15 +45,45 @@ nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;scrollbar-width:
 nav button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid transparent;padding:7px 12px;border-radius:99px;font-size:.88rem;cursor:pointer;white-space:nowrap}
 nav button:hover{color:var(--ink);border-color:var(--line)}
 nav button.on{background:var(--cyan);color:var(--on);font-weight:700}
+nav .ng{flex:0 0 auto;align-self:center;line-height:1;font-size:.7rem;letter-spacing:.12em;color:var(--muted);padding:0 2px 0 10px;border-left:1px solid var(--line);margin-left:4px}
+nav .ng:first-child{border-left:0;margin-left:0;padding-left:2px}
+nav button[data-g="1"].on{background:var(--g1)}nav button[data-g="2"].on{background:var(--g2)}nav button[data-g="3"].on{background:var(--g3)}
+.station[data-g="2"] .kicker,.station[data-g="2"] h3{color:var(--g2)}
+.station[data-g="3"] .kicker,.station[data-g="3"] h3{color:var(--g3)}
+/* course map */
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phase{background:var(--card2);border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:14px;padding:14px}
+.phase h4{margin:0;font-size:1.02rem;color:var(--pc)}
+.phase p{margin:2px 0 10px;font-size:.84rem;color:var(--muted)}
+.plink{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:transparent;border:0;border-top:1px dashed var(--line);color:var(--ink);padding:9px 2px;cursor:pointer;font-size:.92rem}
+.plink:hover{color:var(--pc)}
+.plink small{color:var(--muted);font-size:.78rem;white-space:nowrap}
+/* videos */
+.vlayout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.vlayout{grid-template-columns:minmax(0,1fr)}}
+.vlist{display:grid;gap:6px}
+.vgrp{font-size:.72rem;letter-spacing:.12em;color:var(--muted);margin:10px 0 2px}
+.vgrp:first-child{margin-top:0}
+.vitem{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--ink);cursor:pointer;font-size:.9rem;line-height:1.45}
+.vitem:hover{border-color:var(--cyan)}
+.vitem.on{border-color:var(--cyan);box-shadow:inset 3px 0 0 var(--cyan)}
+.vitem .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);font-size:.95rem}
+.vitem.on .ic{background:var(--cyan);color:var(--on)}
+.tasks{margin:8px 0 0;padding-left:22px}
+.tasks li{margin:6px 0}
+.vinline{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.vinline summary{cursor:pointer;font-weight:700}
+.vteaser{display:grid;gap:6px}
 
 main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
 .station{display:none;animation:fade .25s ease}.station.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-h2{font-size:1.4rem;margin:0 0 6px;letter-spacing:.02em}
+h2{font-size:clamp(1.25rem,2.4vw,1.5rem);margin:0 0 6px;letter-spacing:.02em;line-height:1.35;text-wrap:balance}
 h3{font-size:1.06rem;margin:18px 0 8px;color:var(--cyan)}
 .kicker{font-size:.76rem;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;margin-bottom:4px}
 .lead{color:var(--muted);margin:0 0 16px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 16px;box-shadow:0 1px 0 rgba(255,255,255,.02),0 6px 18px var(--shadow)}
 .small{font-size:.86rem;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .between{justify-content:space-between}
@@ -86,7 +118,7 @@ label.chk{display:inline-flex;gap:6px;align-items:center;font-size:.86rem;color:
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .3s}
 .video{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 
 /* podcast */
@@ -206,18 +238,22 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 <div id="toast" role="status"></div>
 <div id="lb" role="dialog" aria-label="圖片放大"><img alt=""><p></p></div>
 
-<nav><div class="wrap" id="nav">
-  <button data-target="home" class="on">🏛️ 入口</button>
-  <button data-target="podcast">🎧 Podcast 圖解</button>
-  <button data-target="bank">📜 100 句句庫</button>
-  <button data-target="drill">🎯 重點句型</button>
-  <button data-target="chunk">🧱 語塊練習</button>
-  <button data-target="listen">👂 聽句選義</button>
-  <button data-target="match">🤝 問答配對</button>
-  <button data-target="scramble">🧩 句型重組</button>
-  <button data-target="hedge">🛡️ 應答策略</button>
-  <button data-target="shadow">🎙️ 跟讀錄音</button>
-  <button data-target="write">✍️ 我的句子</button>
+<nav aria-label="學習站"><div class="wrap" id="nav">
+  <button data-target="home" data-g="1" class="on">🏛️ 入口</button>
+  <span class="ng">認識</span>
+  <button data-target="podcast" data-g="1">🎧 Podcast 圖解</button>
+  <button data-target="videos" data-g="1">🎬 影片</button>
+  <span class="ng">學習</span>
+  <button data-target="bank" data-g="2">📜 100 句句庫</button>
+  <button data-target="drill" data-g="2">🎯 重點句型</button>
+  <button data-target="chunk" data-g="2">🧱 語塊練習</button>
+  <span class="ng">練習</span>
+  <button data-target="listen" data-g="3">👂 聽句選義</button>
+  <button data-target="match" data-g="3">🤝 問答配對</button>
+  <button data-target="scramble" data-g="3">🧩 句型重組</button>
+  <button data-target="hedge" data-g="3">🛡️ 應答策略</button>
+  <button data-target="shadow" data-g="3">🎙️ 跟讀錄音</button>
+  <button data-target="write" data-g="3">✍️ 我的句子</button>
 </div></nav>
 
 <main>
@@ -236,46 +272,34 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
   </div>
 
   <div class="panel">
-    <div class="kicker">Learning route</div>
-    <h2>學習路線</h2>
-    <p class="lead">先聽懂來龍去脈，再讀懂交鋒，接著拆句型，最後寫出自己的句子。<b style="color:var(--gold)">透過輸出來檢查輸入。</b></p>
-    <div class="grid" id="homeTiles"></div>
+    <div class="kicker">Course map</div>
+    <h2>課程地圖：認識 → 學習 → 練習</h2>
+    <p class="lead">先聽懂來龍去脈，再讀懂交鋒、拆解句型，最後用聽、說、寫檢查自己。<b style="color:var(--gold)">透過輸出來檢查輸入。</b></p>
+    <div class="phases" id="phases"></div>
   </div>
 
   <div class="two">
+    <div class="panel">
+      <div class="kicker">Video</div>
+      <h2>🎬 五支影片</h2>
+      <p class="small" style="margin-top:0">現場精華、完整版、延伸觀看與評論觀點，每支都附觀看任務。</p>
+      <div class="vteaser" id="vTeaser"></div>
+    </div>
     <div class="panel">
       <h3 style="margin-top:0">我的進度</h3>
       <div class="row between"><span id="progText">已掌握 0 / 50 組</span><span class="small" id="progDrill"></span></div>
       <div class="bar" style="margin-top:8px"><i id="progBar"></i></div>
       <p class="small" id="scoreText" style="margin:10px 0"></p>
       <button class="btn ghost sm" id="resetAll">清除所有紀錄</button>
-    </div>
-    <div class="panel">
-      <h3 style="margin-top:0">語音怎麼用</h3>
+      <h3>語音怎麼用</h3>
       <ul class="small" style="margin:0;padding-left:20px">
-        <li>右上角可以切換<b>美式英文／英式英文／AI 錄音．Kokoro</b>，選擇會被記住。</li>
-        <li>美式優先使用 Google US English，英式優先使用 Google UK English（建議用 Chrome）。</li>
-        <li>Kokoro 是預先錄好的 AI 語音，任何裝置聽起來都一樣：女議員用女聲、男議員與主席用男聲、黃仁勳用另一種男聲，例句用第三種女聲。</li>
+        <li>右上角可以切換<b>美式英文／英式英文／AI 錄音．Kokoro</b>，以及<b>深色／淺色</b>版面，選擇都會被記住。</li>
+        <li>Kokoro 是預先錄好的 AI 語音：女議員用女聲、男議員與主席用男聲、黃仁勳用另一種男聲，例句用第三種女聲。</li>
         <li>點句子裡任何一個單字，就會唸出那個字。</li>
-        <li>「🔄 重新整理」會重新載入頁面並重新出題，進度和你寫的句子都會保留。</li>
+        <li>「🔄 重新整理」會重新出題，進度和你寫的句子都會保留。</li>
       </ul>
       <button class="btn sm" id="testVoice" style="margin-top:10px">🔊 試聽目前的語音</button>
     </div>
-  </div>
-
-  <div class="panel">
-    <div class="kicker">Video</div>
-    <h2>📺 影片：看現場，也看他的過去</h2>
-    <p class="lead">建議先看 37 分鐘精華掌握重點交鋒，有時間再看 3 小時完整版；另外兩支是延伸觀看，可以和聽證會上的他對照。</p>
-    <div class="row" style="margin-bottom:10px;gap:10px">
-      <span class="small">聽證會</span>
-      <div class="seg vtabs"><button data-v="0" class="on">⭐ 37 分鐘精華</button><button data-v="1">3 小時完整版</button></div>
-      <span class="small">延伸觀看</span>
-      <div class="seg vtabs"><button data-v="2">💬 金句連連</button><button data-v="3">🕰️ 20 年前專訪</button></div>
-    </div>
-    <p style="margin:0 0 8px"><b id="vidTitle"></b><br><span class="small" id="vidSub"></span></p>
-    <div class="video" id="ytBox"></div>
-    <p class="small" style="margin:8px 0 0">無法播放時請 <a id="vidLink" href="https://youtu.be/8FgrszoljOg" target="_blank" rel="noopener">在 YouTube 開啟影片</a>。</p>
   </div>
 
   <div class="panel">
@@ -284,8 +308,30 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
   </div>
 </section>
 
+<!-- VIDEOS -->
+<section class="station" id="videos" data-g="1">
+  <div class="kicker">Videos</div>
+  <h2>🎬 影片：看現場，也看他的過去</h2>
+  <p class="lead">從右側清單選一支影片。建議先看 37 分鐘精華掌握重點交鋒；延伸觀看與評論觀點可以和聽證會上的他對照。看完記得做下面的觀看任務。</p>
+  <div class="vlayout">
+    <div>
+      <div class="video" id="ytBox"></div>
+      <div class="panel" style="margin-top:14px">
+        <span class="tag cy" id="vidGroup"></span>
+        <h3 style="margin:6px 0 2px;color:var(--ink)" id="vidTitle"></h3>
+        <p class="small" style="margin:0" id="vidSub"></p>
+        <h3>📝 觀看任務</h3>
+        <ol class="tasks" id="vidTasks"></ol>
+        <div class="row" id="vidLinks" style="margin-top:10px"></div>
+        <p class="small" style="margin:10px 0 0">無法播放時請 <a id="vidLink" href="https://youtu.be/8FgrszoljOg" target="_blank" rel="noopener">在 YouTube 開啟影片</a>。</p>
+      </div>
+    </div>
+    <div class="panel vlist" id="vList"></div>
+  </div>
+</section>
+
 <!-- PODCAST -->
-<section class="station" id="podcast">
+<section class="station" id="podcast" data-g="1">
   <div class="kicker">Podcast</div>
   <h2>🎧 Podcast 圖解：輝達禁運晶片案</h2>
   <p class="lead">邊聽 Podcast 邊往下捲動看圖卡。播放器會固定在上方，點圖片可以放大。</p>
@@ -303,7 +349,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- BANK -->
-<section class="station" id="bank">
+<section class="station" id="bank" data-g="2">
   <div class="kicker">Corpus</div>
   <h2>📜 100 句句庫</h2>
   <p class="lead">紅框是議員或主席的發言，綠框是黃仁勳的回應。按 ▶ 聽整句、點單字聽單字，確定學會後勾選「我會了」。</p>
@@ -318,7 +364,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- DRILL -->
-<section class="station" id="drill">
+<section class="station" id="drill" data-g="2">
   <div class="kicker">Key patterns</div>
   <h2>🎯 重點句型練習</h2>
   <p class="lead">從完整逐字稿精選 43 句原句，分成五類：議事程序、追問施壓、證人防禦、論證治理和慣用語修辭。先在「學習卡」讀懂，再到「填空測驗」檢查自己。</p>
@@ -334,7 +380,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- CHUNK -->
-<section class="station" id="chunk">
+<section class="station" id="chunk" data-g="2">
   <div class="kicker">Chunks</div>
   <h2>🧱 語塊練習：知道、相信與證據</h2>
   <p class="lead">從跟讀暖身開始，練六個實用語塊，再精讀一句長句，分辨「看法」和「證據」，最後錄一段 20–30 秒的短講。</p>
@@ -400,7 +446,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- LISTEN -->
-<section class="station" id="listen">
+<section class="station" id="listen" data-g="3">
   <div class="kicker">Listening</div>
   <h2>👂 聽句選義</h2>
   <p class="lead">只聽不看，選出正確的中文意思。每輪 10 題，從 100 句中隨機抽出。</p>
@@ -409,7 +455,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- MATCH -->
-<section class="station" id="match">
+<section class="station" id="match" data-g="3">
   <div class="kicker">Q &amp; A</div>
   <h2>🤝 問答配對</h2>
   <p class="lead">讀議員的提問，從四個選項中選出實際的回應。每輪 10 題。</p>
@@ -418,7 +464,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- SCRAMBLE -->
-<section class="station" id="scramble">
+<section class="station" id="scramble" data-g="3">
   <div class="kicker">Patterns</div>
   <h2>🧩 句型重組</h2>
   <p class="lead">看中文和句型提示，點字卡把「套用練習」的句子排回正確順序。點上方已選的字卡可以退回。</p>
@@ -427,7 +473,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- HEDGE -->
-<section class="station" id="hedge">
+<section class="station" id="hedge" data-g="3">
   <div class="kicker">Rhetoric</div>
   <h2>🛡️ 應答策略辨識</h2>
   <p class="lead">被尖銳追問時，證人會用各種說法保護自己。讀下面的回答，判斷它主要用了哪一種策略。</p>
@@ -443,7 +489,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- SHADOW -->
-<section class="station" id="shadow">
+<section class="station" id="shadow" data-g="3">
   <div class="kicker">Speaking</div>
   <h2>🎙️ 跟讀錄音</h2>
   <p class="lead">先聽示範，再錄下自己唸的版本，對照語調和停頓。錄音只保存在這個頁面，重新整理就會消失；想留下來請按錄音右側的選單下載。</p>
@@ -464,7 +510,7 @@ footer{max-width:1080px;margin:0 auto;padding:16px 16px 48px;color:var(--muted);
 </section>
 
 <!-- WRITE -->
-<section class="station" id="write">
+<section class="station" id="write" data-g="3">
   <div class="kicker">Writing</div>
   <h2>✍️ 我的句子</h2>
   <p class="lead">挑一個句型，換成你自己的教學、工作或生活情境，寫出一句新句子。寫好的句子會保存在這台裝置上，也可以一次匯出。</p>
@@ -526,6 +572,9 @@ $('#slides').innerHTML = SLIDES.map((s, i) => {
     <div class="cap"><span class="num">SLIDE ${String(n).padStart(2, '0')}</span><b>${esc(s[0])}</b><span class="small">${esc(s[1])}</span>${SLIDE_NOTES[n] ? `<div class="note">📌 ${esc(SLIDE_NOTES[n])}</div>` : ''}</div></div>`;
 }).join('');
 const SEC_FIGS = { 0: [2], 1: [5], 2: [3, 9], 4: [6, 10, 11], 5: [7, 8, 12] };
+const OPP_INLINE = `<details class="vinline" data-v="4"><summary>⚛️ 對照影片：72 年前的奧本海默，今天的黃仁勳（點開播放）</summary>
+  <p class="small" style="margin:8px 0">1954 年，奧本海默在安全審查聽證中失去安全許可；今天，議員同樣追問黃仁勳的安全許可與外國接觸。這是一支評論影片，看的時候分清楚哪些是觀點、哪些是證據。</p>
+  <div class="video"></div><p class="small" style="margin:8px 0 0">更多觀看任務請見 <button class="btn ghost sm" data-target="videos">🎬 影片</button></p></details>`;
 function figsHTML(sec) {
   return `<div class="figs">${(SEC_FIGS[sec] || []).map(n => { const src = srcOf(n); return `<div class="fig" data-zoom="${src}" data-cap="${esc(SLIDES[n - 1][0])}"><img src="${src}" alt="${esc(SLIDES[n - 1][0])}" loading="lazy"><span>${esc(SLIDES[n - 1][0])}${SLIDE_NOTES[n] ? '　<b style="color:var(--red)">⚠ 見 Podcast 圖解說明</b>' : ''}</span></div>`; }).join('')}</div>`;
 }
@@ -680,19 +729,12 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- HOME ---------- */
-const TILES = [
-  ['podcast', '01', '🎧 Podcast 圖解', '16 分鐘導讀＋12 張圖卡'],
-  ['bank', '02', '📜 100 句句庫', '50 組問答、句型、例句與出處'],
-  ['drill', '03', '🎯 重點句型', '逐字稿精選 43 句：學習卡＋填空'],
-  ['chunk', '04', '🧱 語塊練習', '跟讀暖身、六個語塊、精讀與 15 分鐘帶練'],
-  ['listen', '05', '👂 聽句選義', '只聽英文，選出中文'],
-  ['match', '06', '🤝 問答配對', '看提問，找出真實回應'],
-  ['scramble', '07', '🧩 句型重組', '把例句排回正確語序'],
-  ['hedge', '08', '🛡️ 應答策略', '辨識閃避與緩衝語氣'],
-  ['shadow', '09', '🎙️ 跟讀錄音', '聽示範、錄自己、對照'],
-  ['write', '10', '✍️ 我的句子', '用句型寫出自己的句子']
+const PHASES = [
+  { name: '① 認識', c: 'var(--g1)', d: '聽懂這場聽證會的來龍去脈。', items: [['podcast', '🎧 Podcast 圖解', '16 分鐘＋12 張圖卡'], ['videos', '🎬 影片', '5 支＋觀看任務']] },
+  { name: '② 學習', c: 'var(--g2)', d: '讀懂交鋒，拆解句型與語塊。', items: [['bank', '📜 100 句句庫', '50 組問答'], ['drill', '🎯 重點句型', '43 句原句'], ['chunk', '🧱 語塊練習', '15 分鐘帶練']] },
+  { name: '③ 練習', c: 'var(--g3)', d: '用聽、說、寫檢查自己。', items: [['listen', '👂 聽句選義', '10 題'], ['match', '🤝 問答配對', '10 題'], ['scramble', '🧩 句型重組', '8 題'], ['hedge', '🛡️ 應答策略', '15 題'], ['shadow', '🎙️ 跟讀錄音', '錄音對照'], ['write', '✍️ 我的句子', '寫作輸出']] }
 ];
-$('#homeTiles').innerHTML = TILES.map(t => `<button class="tile" data-target="${t[0]}"><span class="n">STEP ${t[1]}</span><b>${t[2]}</b><span>${t[3]}</span></button>`).join('');
+$('#phases').innerHTML = PHASES.map(p => `<div class="phase" style="--pc:${p.c}"><h4>${p.name}</h4><p>${p.d}</p>${p.items.map(i => `<button class="plink" data-target="${i[0]}"><span>${i[1]}</span><small>${i[2]} →</small></button>`).join('')}</div>`).join('');
 function updateProgress() {
   const n = Object.keys(ST.mastered).filter(k => ST.mastered[k]).length;
   $('#progText').textContent = `句庫已掌握 ${n} / 50 組`;
@@ -721,7 +763,7 @@ function renderCards() {
     if (sec >= 0 && it.sec !== sec) return;
     if (todo && ST.mastered[it.g]) return;
     if (kw && ![it.q, it.a, it.qzh, it.azh, it.title, it.pat, it.ex].join(' ').toLowerCase().includes(kw)) return;
-    if (it.sec !== lastSec) { html += `<div class="sechead"><h3>${esc(SECS[it.sec])}</h3></div>${figs && !kw ? figsHTML(it.sec) : ''}`; lastSec = it.sec; }
+    if (it.sec !== lastSec) { html += `<div class="sechead"><h3>${esc(SECS[it.sec])}</h3></div>${figs && !kw ? figsHTML(it.sec) : ''}${it.sec === 3 && !kw ? OPP_INLINE : ''}`; lastSec = it.sec; }
     const done = !!ST.mastered[it.g];
     html += `<div class="card${done ? ' done' : ''}" id="c${it.g}">
       <div class="hd"><b>第 ${it.g} 組｜${esc(it.title)}</b><label class="chk"><input type="checkbox" data-m="${it.g}" ${done ? 'checked' : ''}> 我會了</label></div>
@@ -1094,10 +1136,21 @@ $('#ckRec').onclick = async () => {
 
 /* YouTube：放在其他網站框架裡（例如 claude.ai 預覽）時無法嵌入，改顯示開啟連結的卡片 */
 const VIDEOS = [
-  { id: '8FgrszoljOg', title: '黃仁勳參院聽證 37 分鐘精華', sub: '先看重點交鋒，約 37 分鐘。' },
-  { id: 'crh9VzVThR4', title: '黃仁勳聽證會 3 小時完整版', sub: '23 位議員輪番轟炸，他如何應對？' },
-  { id: 'PKvIv162Mb8', title: '黃仁勳金句連連', sub: '延伸觀看：平常的他怎麼說話？對照聽證會上謹慎、處處設限的回答，比較兩種語氣的差別。' },
-  { id: 'UQgeEZVGJrg', title: '黃仁勳 20 年前專訪', sub: '延伸觀看：那時的輝達還是一家遊戲晶片公司。對照他在聽證會說的 The company that we became is not the company I built.' }
+  { id: '8FgrszoljOg', g: '聽證會現場', ic: '⭐', title: '黃仁勳參院聽證 37 分鐘精華', sub: '先看重點交鋒，約 37 分鐘。',
+    tasks: ['找出一位議員要求 <i>yes or no</i> 的片段，記下他的英文問句，再到「🎯 重點句型」找找看有沒有收錄。', '黃仁勳什麼時候說 <i>I don\'t recall</i> 或 <i>Not to my knowledge</i>？記下議員當時問了什麼。', '挑一段回答，用「🛡️ 應答策略」的八種策略替它歸類。'],
+    links: [['hedge', '🛡️ 應答策略'], ['drill', '🎯 重點句型']] },
+  { id: 'crh9VzVThR4', g: '聽證會現場', ic: '🏛️', title: '黃仁勳聽證會 3 小時完整版', sub: '23 位議員輪番轟炸，他如何應對？',
+    tasks: ['選一位議員，完整看完他的發言時間，在「📜 100 句句庫」裡找出對應的句子。', '注意主席怎麼控制時間、宣布開會與散會，記下兩句議事用語。', '比較兩位風格不同的議員，例如 Warren 和 Kennedy：他們的追問方式有什麼不同？'],
+    links: [['bank', '📜 100 句句庫'], ['drill', '🎯 重點句型']] },
+  { id: 'PKvIv162Mb8', g: '延伸觀看', ic: '💬', title: '黃仁勳金句連連', sub: '平常的他怎麼說話？對照聽證會上謹慎、處處設限的回答。',
+    tasks: ['記下一句你最喜歡的英文金句，到「✍️ 我的句子」改寫成自己的版本。', '比較語氣：金句裡的他多半直接、肯定；聽證會上的他常用 <i>I believe</i>、<i>It is my belief that…</i>。為什麼場合會改變說法？'],
+    links: [['write', '✍️ 我的句子'], ['chunk', '🧱 語塊練習']] },
+  { id: 'UQgeEZVGJrg', g: '延伸觀看', ic: '🕰️', title: '黃仁勳 20 年前專訪', sub: '那時的輝達還是一家遊戲晶片公司。',
+    tasks: ['他當時怎麼介紹自己的公司？用一句英文寫下來。', '對照他在聽證會說的 <i>The company that we became is not the company I built.</i>：二十年間，哪些事變了，哪些沒變？'],
+    links: [['bank', '📜 100 句句庫']] },
+  { id: 'xIJcOsJUV6s', g: '評論觀點', ic: '⚛️', title: '72 年前的奧本海默，今天的黃仁勳：當 AI 教父走進華府「假聽證會」', sub: '評論影片：把這場聽證會和 1954 年奧本海默的安全審查聽證會相提並論。',
+    tasks: ['背景：1954 年，美國原子能委員會為「原子彈之父」奧本海默舉行安全審查聽證，最後撤銷了他的安全許可（security clearance）。到「📜 100 句句庫」第四節，找出議員質問黃仁勳安全許可的句子，比較兩場聽證會都在問什麼。', '影片用「假聽證會」形容這場聽證會。你同意嗎？用 <i>I believe… But I still need to check… Before I share it, I will…</i> 說出你的看法。', '評論影片是觀點，不是證據。用「🧱 語塊練習」④ 的四種分類，替影片中的一個說法歸類。'],
+    links: [['bank', '📜 100 句句庫'], ['chunk', '🧱 語塊練習']] }
 ];
 let ytFramed = false; try { ytFramed = window.self !== window.top; } catch (e) { ytFramed = true; }
 if (/claude|anthropic/i.test(location.hostname)) ytFramed = true;
@@ -1108,15 +1161,27 @@ function mountYT(box, v) {
     box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   }
 }
+let curVid = -1;
 function showVideo(i) {
-  const v = VIDEOS[i];
-  $$('.vtabs button').forEach(b => b.classList.toggle('on', +b.dataset.v === i));
-  $('#vidTitle').textContent = v.title; $('#vidSub').textContent = v.sub;
+  const v = VIDEOS[i]; if (curVid === i) return; curVid = i;
+  $$('#vList .vitem').forEach(b => b.classList.toggle('on', +b.dataset.v === i));
+  $('#vidGroup').textContent = v.g; $('#vidTitle').textContent = v.title; $('#vidSub').textContent = v.sub;
+  $('#vidTasks').innerHTML = v.tasks.map(x => `<li>${x}</li>`).join('');
+  $('#vidLinks').innerHTML = v.links.map(l => `<button class="btn ghost sm" data-target="${l[0]}">前往 ${l[1]}</button>`).join('');
   $('#vidLink').href = 'https://youtu.be/' + v.id;
   mountYT($('#ytBox'), v);
 }
-$$('.vtabs button').forEach(b => b.onclick = () => showVideo(+b.dataset.v));
-showVideo(0);
+let lastG = '';
+$('#vList').innerHTML = VIDEOS.map((v, i) => { const h = v.g !== lastG ? `<div class="vgrp">${esc(v.g)}</div>` : ''; lastG = v.g; return h + `<button class="vitem" data-v="${i}"><span class="ic">${v.ic}</span><span>${esc(v.title)}</span></button>`; }).join('');
+$('#vList').addEventListener('click', e => { const b = e.target.closest('.vitem'); if (b) showVideo(+b.dataset.v); });
+$('#vTeaser').innerHTML = VIDEOS.map((v, i) => `<button class="vitem" data-open="${i}"><span class="ic">${v.ic}</span><span>${esc(v.title)}<br><span class="small">${esc(v.g)}</span></span></button>`).join('');
+$('#vTeaser').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; go('videos'); showVideo(+b.dataset.open); });
+STARTERS.videos = () => { if (curVid < 0) showVideo(0); };
+/* 句庫第四節：奧本海默評論影片（點開才載入） */
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.classList || !d.classList.contains('vinline') || !d.open) return;
+  const box = d.querySelector('.video'); if (!box.innerHTML) mountYT(box, VIDEOS[+d.dataset.v]);
+}, true);
 $('#hedgeVid').addEventListener('toggle', e => { if (e.target.open && !$('#ytHedge').innerHTML) mountYT($('#ytHedge'), VIDEOS[0]); });
 $('#wrCopy').onclick = () => {
   const es = wrEntries();
