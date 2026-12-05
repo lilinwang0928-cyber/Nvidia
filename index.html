@@ -75,6 +75,14 @@ nav button[data-g="1"].on{background:var(--g1)}nav button[data-g="2"].on{backgro
 .vinline{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
 .vinline summary{cursor:pointer;font-weight:700}
 .vteaser{display:grid;gap:6px}
+.notecard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:0 0 14px}
+.notecard img{width:100%;border-radius:10px;cursor:zoom-in;border:1px solid var(--line)}
+.nkeys{display:grid;gap:8px;margin-top:12px}
+.nkey{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;text-align:left;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);cursor:pointer}
+.nkey b{font-size:.98rem;letter-spacing:.04em;color:var(--cyan)}
+.nkey .ans{display:none}
+.nkey.open .ans{display:block}
+.nkey.open{border-color:var(--cyan)}
 
 main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
 .station{display:none;animation:fade .25s ease}.station.on{display:block}
@@ -572,6 +580,17 @@ $('#slides').innerHTML = SLIDES.map((s, i) => {
     <div class="cap"><span class="num">SLIDE ${String(n).padStart(2, '0')}</span><b>${esc(s[0])}</b><span class="small">${esc(s[1])}</span>${SLIDE_NOTES[n] ? `<div class="note">📌 ${esc(SLIDE_NOTES[n])}</div>` : ''}</div></div>`;
 }).join('');
 const SEC_FIGS = { 0: [2], 1: [5], 2: [3, 9], 4: [6, 10, 11], 5: [7, 8, 12] };
+const NOTES = [
+  { k: 'SERIOUS MISTAKE', zh: '嚴重錯誤', say: 'n1', en: 'I made serious mistakes in my personal life.', szh: '我在個人生活中犯了嚴重的錯誤。', where: '開場陳述' },
+  { k: 'LEARN DEEP & PAINFUL LESSON', zh: '深刻痛苦的教訓', say: 'n2', en: "I've made deep personal mistakes; I've learned painful and deep lessons.", szh: '我犯了深刻的個人錯誤，也學到了痛苦而深刻的教訓。', where: '回答 Moreno 議員' },
+  { k: 'MORE CAREFUL', zh: '更小心', say: 'n3', en: 'I must be more careful.', szh: '我必須更加小心。', where: '回答 Moreno 議員；整場聽證會他一共說了 7 次 more careful' }
+];
+const NOTE_INLINE = `<div class="notecard"><div class="kicker" style="color:var(--g2)">Huang's notes</div><h3 style="margin:2px 0 8px">📝 黃仁勳的筆記：三個關鍵詞，怎麼說出口？</h3>
+  <img src="img/note.jpg" alt="黃仁勳作證稿底部的藍色手寫筆記：SERIOUS MISTAKE、LEARN DEEP & PAINFUL LESSON、MORE CAREFUL" data-zoom="img/note.jpg" data-cap="黃仁勳作證稿底部的藍色手寫筆記">
+  <p class="small" style="margin:10px 0 0">他在作證稿底部用藍筆寫了三個提醒。先猜猜他在聽證會上會怎麼把它們說成完整的句子，再點開核對逐字稿原句。這也是一種準備發言的方法：只寫關鍵詞，上場再說成句子。</p>
+  <div class="nkeys">${NOTES.map(n => `<button class="nkey" type="button"><b>${esc(n.k)}　<span class="small">「${esc(n.zh)}」</span></b><span class="small">點開看他怎麼說 ▾</span>
+    <span class="ans"><span class="en" id="t-${n.say}">${wordsHTML(n.en)}</span> <span class="btn play" data-say="${n.say}" role="button" aria-label="播放">▶</span><br><span class="zh">${esc(n.szh)}</span><br><span class="small">出處：${esc(n.where)}</span></span></button>`).join('')}</div>
+  <p class="small" style="margin:12px 0 0">✍️ 換你：替一場你要面對的報告或面談，寫下三個關鍵詞的筆記，再到「我的句子」把它們說成完整的英文句子。</p></div>`;
 const OPP_INLINE = `<details class="vinline" data-v="4"><summary>⚛️ 對照影片：72 年前的奧本海默，今天的黃仁勳（點開播放）</summary>
   <p class="small" style="margin:8px 0">1954 年，奧本海默在安全審查聽證中失去安全許可；今天，議員同樣追問黃仁勳的安全許可與外國接觸。這是一支評論影片，看的時候分清楚哪些是觀點、哪些是證據。</p>
   <div class="video"></div><p class="small" style="margin:8px 0 0">更多觀看任務請見 <button class="btn ghost sm" data-target="videos">🎬 影片</button></p></details>`;
@@ -722,6 +741,7 @@ DRILLS.forEach(d => { SAY['d' + d.id] = d.s; SAY['x' + d.id] = d.ex; });
 CK.warm.forEach(w => { SAY[w.id] = w.en; w.chunks.forEach((c, i) => { SAY[w.id + '_' + (i + 1)] = c.replace(/\.$/, ''); }); });
 CK.six.forEach(s => { SAY[s.id] = s.ex; });
 CK.game.forEach(g => { SAY[g.id] = g.en; });
+SAY.n1 = "I made serious mistakes in my personal life."; SAY.n2 = "I've made deep personal mistakes; I've learned painful and deep lessons."; SAY.n3 = 'I must be more careful.';
 SAY.r1 = CK.read.en; SAY.gq = CK.ask.en; SAY.sp = CK.speak.demo.en;
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say]'); if (!b) return;
@@ -763,7 +783,7 @@ function renderCards() {
     if (sec >= 0 && it.sec !== sec) return;
     if (todo && ST.mastered[it.g]) return;
     if (kw && ![it.q, it.a, it.qzh, it.azh, it.title, it.pat, it.ex].join(' ').toLowerCase().includes(kw)) return;
-    if (it.sec !== lastSec) { html += `<div class="sechead"><h3>${esc(SECS[it.sec])}</h3></div>${figs && !kw ? figsHTML(it.sec) : ''}${it.sec === 3 && !kw ? OPP_INLINE : ''}`; lastSec = it.sec; }
+    if (it.sec !== lastSec) { html += `<div class="sechead"><h3>${esc(SECS[it.sec])}</h3></div>${figs && !kw ? figsHTML(it.sec) : ''}${it.sec === 3 && !kw ? OPP_INLINE : ''}${it.sec === 4 && !kw ? NOTE_INLINE : ''}`; lastSec = it.sec; }
     const done = !!ST.mastered[it.g];
     html += `<div class="card${done ? ' done' : ''}" id="c${it.g}">
       <div class="hd"><b>第 ${it.g} 組｜${esc(it.title)}</b><label class="chk"><input type="checkbox" data-m="${it.g}" ${done ? 'checked' : ''}> 我會了</label></div>
@@ -777,6 +797,10 @@ function renderCards() {
   });
   $('#cards').innerHTML = html || '<p class="small">沒有符合的句子。</p>';
 }
+$('#cards').addEventListener('click', e => {
+  if (e.target.closest('[data-say]') || e.target.closest('.en .w')) return;
+  const k = e.target.closest('.nkey'); if (k) k.classList.toggle('open');
+});
 $('#cards').addEventListener('change', e => {
   const m = e.target.dataset.m; if (!m) return;
   ST.mastered[m] = e.target.checked; save();
